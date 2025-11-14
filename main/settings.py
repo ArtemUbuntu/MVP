@@ -140,3 +140,11 @@ EMAIL_HOST_PASSWORD = 'your-password'
 # Или для тестирования (письма в папку)
 # EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
 # EMAIL_FILE_PATH = BASE_DIR / 'emails'
+
+
+# Для разработки - письма выводятся в консоль
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+
+# Или для сохранения в файл
+# EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+# EMAIL_FILE_PATH = BASE_DIR / 'emails'

@@ -41,15 +41,30 @@ class CustomAuthenticationForm(AuthenticationForm):
                 raise ValidationError(f'Пользователя с почтой {username} не существует')
             
 
-
 class CustomPasswordResetForm(PasswordResetForm):
-    email = forms.EmailField(label='Email',widget=forms.EmailInput(attrs={'class': 'form-control'}))
-
+    email = forms.EmailField(
+        label='Email',
+        widget=forms.EmailInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'your@email.com'
+        })
+    )
 
 class CustomSetPasswordForm(SetPasswordForm):
-    new_password1 = forms.CharField(label='Новый пароль', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
-    new_password2 = forms.CharField(label='Подтверждение пароля', widget=forms.PasswordInput(attrs={'class': 'form-control'}))
-
+    new_password1 = forms.CharField(
+        label='Новый пароль',
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Введите новый пароль'
+        })
+    )
+    new_password2 = forms.CharField(
+        label='Подтверждение пароля',
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Повторите новый пароль'
+        })
+    )
     
 
 # from django import forms
