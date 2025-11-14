@@ -1,0 +1,39 @@
+{% extends 'accounts/base.html' %}
+
+{% block title %}Главная страница{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>🏠 Добро пожаловать!</h1>
+    
+    {% if user.is_authenticated %}
+        <div class="user-info">
+            <p><strong>👤 Имя пользователя:</strong> {{ user.username }}</p>
+            <p><strong>📧 Email:</strong> {{ user.email }}</p>
+            <p><strong>📅 Дата регистрации:</strong> {{ user.date_joined|date:"d.m.Y H:i" }}</p>
+            <p><strong>⏰ Последний вход:</strong> {{ user.last_login|date:"d.m.Y H:i" }}</p>
+        </div>
+        <p style="text-align: center; color: #666;">
+            Вы успешно вошли в систему! 🎉
+        </p>
+    {% else %}
+        <div style="text-align: center;">
+            <p style="color: #666; margin-bottom: 2rem; font-size: 18px;">
+                Для доступа к системе необходимо войти или зарегистрироваться
+            </p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="{% url 'login' %}" style="text-decoration: none;">
+                    <button class="btn" style="width: auto; padding: 10px 20px;">
+                        🔑 Войти
+                    </button>
+                </a>
+                <a href="{% url 'register' %}" style="text-decoration: none;">
+                    <button class="btn" style="width: auto; padding: 10px 20px; background: linear-gradient(135deg, #28a745, #20c997);">
+                        📝 Регистрация
+                    </button>
+                </a>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
